@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt injection and PII scanner (runs in your browser)</title>
+<meta name="description" content="Paste text and see prompt-injection signals, hidden instructions, personal data and secrets. Open source, no dependencies, nothing leaves your browser.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+<main>
+  <h1>Prompt injection and PII scanner</h1>
+  <p class="lead">Paste anything an AI app might read: an email, a web page, a document, a tool result or a prompt. The check runs in this page with JavaScript; nothing you paste is sent anywhere.</p>
+  <div class="scanner">
+    <label for="scan-in"><b>Text to check</b></label>
+    <textarea id="scan-in" spellcheck="false" placeholder="Paste text here…"></textarea>
+    <div class="scan-bar">
+      <button class="btn primary" id="scan-go" type="button">Scan text</button>
+      <button class="btn" id="scan-clear" type="button">Clear</button>
+      <span class="samples">Try a sample:
+        <button type="button" data-sample="email">Poisoned email</button>
+        <button type="button" data-sample="hidden">Invisible text</button>
+        <button type="button" data-sample="jailbreak">Jailbreak</button>
+        <button type="button" data-sample="pii">Personal data</button>
+        <button type="button" data-sample="clean">Clean text</button>
+      </span>
+    </div>
+    <p class="note">Ctrl+Enter (or ⌘+Enter) also scans.</p>
+    <div id="scan-res" aria-live="polite"></div>
+  </div>
+  <p class="note">A score of zero doesn't mean text is safe: these are pattern rules and they miss things. See the <a href="https://github.com/iq7861/prompt-injection-scanner#benchmark">benchmark</a> for measured catch rates. Source on <a href="https://github.com/iq7861/prompt-injection-scanner">GitHub</a> (MIT).</p>
+</main>
+<script src="src/detectors.js"></script>
+<script src="src/injection.js"></script>
+<script src="web/scanner.js"></script>
+</body>
+</html>

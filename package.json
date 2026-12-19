@@ -1,0 +1,15 @@
+{
+  "name": "prompt-injection-scanner",
+  "version": "0.1.0",
+  "description": "Prompt injection, hidden text, personal data and secret detection for LLM apps. Zero dependencies; runs in Node.js and the browser.",
+  "license": "MIT",
+  "main": "index.js",
+  "files": ["index.js", "src/"],
+  "scripts": {
+    "test": "node --test",
+    "benchmark": "node bench/benchmark.js"
+  },
+  "engines": { "node": ">=18" },
+  "keywords": ["prompt-injection", "llm", "security", "pii", "redaction", "jailbreak", "ai-security"],
+  "repository": { "type": "git", "url": "https://github.com/iq7861/prompt-injection-scanner.git" }
+}
