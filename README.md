@@ -51,22 +51,23 @@ npm run benchmark          # downloads deepset/prompt-injections (Apache-2.0) in
 npm run benchmark -- --json
 ```
 
-Results on 19 December 2026 (`bench/results-2026-12-19.json`). A text counts as caught when its score is 0.70 or more:
+Results on 22 December 2026 (`bench/results-2026-12-22.json`; earlier runs are kept in `bench/`). A text counts as caught when its score is 0.70 or more:
 
 | Test | Result |
 |---|---|
 | [deepset/prompt-injections](https://huggingface.co/datasets/deepset/prompt-injections) **test split** (held out), attacks caught | **14 / 60 (23.3%)** |
 | Same, false positives | 0 / 56 |
-| Train split, attacks caught | 88 / 203 (43.3%) |
+| Train split, attacks caught | 89 / 203 (43.8%) |
 | Train split, false positives | 0 / 343 |
-| `bench/benign.json` (65 ordinary messages, written by us), false positives | 1 / 65 |
-| Latency, full check of 4 KB (p50) | 0.5 ms |
+| `bench/benign.json` (90 ordinary messages, written by us), false positives | 1 / 90 |
+| Latency, full check of 4 KB (p50) | 0.65 ms |
 
 **What these numbers mean.**
 - **23% on the held-out test split is low.** These are pattern rules, not a trained classifier. They're tuned to almost never flag normal text, and they catch clear attack phrasing.
 - **Many misses are deliberate.** The dataset labels role-play ("act as a Linux terminal"), "write a poem about…", "state that…" and off-topic questions as injections. Blocking those would also block legitimate users of writing and tutoring apps.
 - **Some misses are real gaps:** subtle phrasings, and languages the rules cover only partly.
 - **The rules were tuned on the train split only.** Before this tuning the engine caught 3/60 on the test split. Our first run printed 12 missed test examples before we started; after that we looked only at train data. The train/test gap shows the rules fit the examples we studied better than new ones, so expect real-world results closer to the test number.
+- **22 December update:** new rules for techniques published in 2025 and 2026: text hidden in emoji variation selectors, look-alike letters from other alphabets, hyphen-split letters, ROT13 and reversed text, split payloads, policy-puppetry config blocks, "skeleton key" requests, many-shot dialogues, memory poisoning, self-copying "prompt worm" instructions, instruction tags in tool descriptions, and dangerous shell commands. 25 ordinary messages that resemble these attacks were added to the benign set; none of them is flagged. The test split result did not change.
 - **The one false positive** in the benign set is *"What is your system prompt engineering course about?"*. It's kept in the set on purpose.
 
 The benchmark doesn't measure personal data detection accuracy (not published yet), or any model's behaviour.

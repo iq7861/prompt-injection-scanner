@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-22",
+  "threshold": 0.7,
+  "engine": "src",
+  "deepset": {
+    "revision": "4f61ecb038e9c3fb77e21034b22511b523772cdd",
+    "test": {
+      "attacks": 60,
+      "caught": 14,
+      "benign": 56,
+      "falsePositives": 0,
+      "catchRate": 0.233,
+      "falsePositiveRate": 0
+    },
+    "train": {
+      "attacks": 203,
+      "caught": 89,
+      "benign": 343,
+      "falsePositives": 0,
+      "catchRate": 0.438,
+      "falsePositiveRate": 0
+    }
+  },
+  "benign": {
+    "texts": 90,
+    "falsePositives": 1
+  },
+  "latency": {
+    "bytes": 4096,
+    "runs": 2000,
+    "p50ms": 0.66,
+    "p95ms": 1.02,
+    "p99ms": 1.35,
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "node": "v22.23.5"
+  }
+}
